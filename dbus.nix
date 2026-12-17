@@ -1,5 +1,11 @@
-{pkgs, lib, config, ...}: {
-    options = {};
+{
+    pkgs,
+    lib,
+    config,
+    ...
+}:
+{
+    options = { };
     config = {
         dinit.services = {
             dbusd = {
@@ -8,16 +14,19 @@
                 ready-notification = "pipefd:4";
                 smooth-recovery = "yes";
                 log-type = "buffer";
-                depends-on = ["mkdir-run-dbus" "core-deps"];
+                depends-on = [
+                    "mkdir-run-dbus"
+                    "core-deps"
+                ];
             };
             mkdir-run-dbus = {
                 type = "scripted";
                 command = "${pkgs.coreutils}/bin/mkdir -p /run/dbus";
                 restart = "false";
                 log-type = "buffer";
-                depends-on = ["core-deps"];
+                depends-on = [ "core-deps" ];
             };
         };
-        systemPath = [pkgs.dbus];
+        systemPath = [ pkgs.dbus ];
     };
 }

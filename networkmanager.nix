@@ -1,5 +1,5 @@
-{pkgs, lib, ...}: {
-    options = {};
+{ pkgs, lib, ... }: {
+    options = { };
     config = {
         dinit.services.NetworkManager = {
             type = "process";
@@ -7,8 +7,11 @@
             log-type = "buffer";
             log-buffer-size = "1048576";
             restart = "true";
-            depends-on = ["core-deps" "dbusd"];
+            depends-on = [
+                "core-deps"
+                "dbusd"
+            ];
         };
-        systemPath = [pkgs.networkmanager];
+        systemPath = [ pkgs.networkmanager ];
     };
 }
