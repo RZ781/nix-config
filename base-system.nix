@@ -1,5 +1,5 @@
 {pkgs, ...}: {
-    packages = with pkgs; [
+    systemPath = with pkgs; [
             bashInteractive
             which
             coreutils
@@ -28,8 +28,6 @@
             e2fsprogs
             diffutils
             util-linux
-            networkmanager
-            dbus
             procps
             dhcpcd
             linux-firmware
